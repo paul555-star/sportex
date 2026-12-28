@@ -1,0 +1,23 @@
+SPORTEX — VERSION APPLICATION INSTALLABLE
+
+Contenu :
+- index.html : application SPORTEX
+- manifest.webmanifest : identité et paramètres de l’application installable
+- service-worker.js : cache de base et ouverture hors ligne après premier chargement
+- icons/ : icônes de l’application
+
+INSTALLATION :
+1. Publier TOUS les fichiers et le dossier icons sur un hébergement web HTTPS.
+2. Ouvrir l’adresse HTTPS de SPORTEX avec Chrome ou Edge.
+3. Cliquer sur « Installer SPORTEX » dans l’en-tête, ou utiliser le menu du navigateur > Installer l’application.
+4. Sur Android : menu du navigateur > Installer l’application / Ajouter à l’écran d’accueil.
+5. Sur iPhone/iPad : Safari > Partager > Sur l’écran d’accueil.
+
+IMPORTANT :
+- Le fichier HTML seul ne peut pas être installé comme une application PWA. Il faut publier l’ensemble du dossier sur HTTPS.
+- Le service worker met en cache la page pour permettre une ouverture hors ligne après un premier chargement réussi. Certaines fonctions peuvent néanmoins nécessiter Internet.
+- Les données actuelles de l’application restent enregistrées dans le stockage local du navigateur/appareil. Cette version n'ajoute pas de synchronisation cloud entre appareils.
+
+FOND VISUEL :
+- sportex-background.webp : fond sportif cinematique bleu de l’application.
+- Le fond est également mis en cache pour une ouverture hors ligne après le premier chargement.
