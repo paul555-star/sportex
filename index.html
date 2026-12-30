@@ -17,186 +17,47 @@ header{position:sticky;top:0;z-index:5;background:rgba(7,13,27,.84);backdrop-fil
 .coachOverlay{position:fixed;inset:0;z-index:30;background:#050914ed;display:none;overflow:auto;padding:18px}.coachOverlay.open{display:block}.coachShell{max-width:920px;margin:3vh auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 70px #0009}.coachTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.coachStage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}.coachAvatar{background:linear-gradient(145deg,#1d3045,#101a2b);border:1px solid #3a4b61;border-radius:18px;min-height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.coachAvatar iframe{display:block;flex:1 1 100%;width:100%;height:520px;min-height:420px;min-width:0;border:0;background:#fff}.coachAvatar svg{width:min(100%,340px);height:250px}.coachAvatar .coachCaption{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;color:#dce6f4;font-weight:800}.coachFigure{transform-origin:50% 80%;animation:coachMove 2.4s ease-in-out infinite alternate}.coachFigure .limb{transform-box:fill-box;transform-origin:center;animation:coachLimb 2.4s ease-in-out infinite alternate}.coachFigure.push .body{animation:coachPush 2.4s ease-in-out infinite alternate;transform-origin:50% 50%}.coachFigure.squat .body{animation:coachSquat 2.4s ease-in-out infinite alternate;transform-origin:50% 80%}.coachFigure.curl .arm{animation:coachCurl 2.4s ease-in-out infinite alternate;transform-origin:100% 100%}.coachFigure.plank .body{animation:coachPlank 2.4s ease-in-out infinite alternate;transform-origin:50% 70%}@keyframes coachMove{from{transform:translateY(0)}to{transform:translateY(5px)}}@keyframes coachLimb{from{rotate:-5deg}to{rotate:5deg}}@keyframes coachPush{from{transform:rotate(8deg) translateY(4px)}to{transform:rotate(-3deg) translateY(-3px)}}@keyframes coachSquat{from{transform:translateY(9px) scaleY(.88)}to{transform:translateY(-4px) scaleY(1)}}@keyframes coachCurl{from{rotate:48deg}to{rotate:-28deg}}@keyframes coachPlank{from{transform:rotate(4deg)}to{transform:rotate(-2deg)}}.coachInstructions{background:#0d1628;border:1px solid var(--line);border-radius:16px;padding:16px}.coachInstructions ol{padding-left:22px}.coachInstructions li{margin:8px 0}.coachProgress{height:8px;border-radius:99px;background:#2a3850;overflow:hidden;margin:12px 0}.coachProgress span{display:block;height:100%;background:var(--lime);width:0}.coachControls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.coachControls button{flex:1;min-width:120px}.coachTip{background:#1b2c38;border-radius:12px;padding:11px;margin-top:12px;color:#cfe8ed;font-size:13px}
 @media(max-width:650px){.coachStage{grid-template-columns:1fr}.coachAvatar{min-height:210px}.coachAvatar svg{height:205px}.coachShell{padding:14px}.coachOverlay{padding:8px}}
 
-/* SPORTEX — responsive mobile/tablette */
-html{width:100%;min-width:0;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{width:100%;min-width:0;overflow-x:hidden;background-attachment:scroll}
+/* SPORTEX — responsive mobile-first consolidé */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden;background-attachment:scroll}
+*,*::before,*::after{box-sizing:border-box}
 img,video,iframe,canvas,svg{max-width:100%}
-main,.shell,.page,.card,.grid,.row,.field{min-width:0}
-p,h1,h2,h3,label,button,.pill,.entry{overflow-wrap:anywhere}
-button,a,input,select,textarea{touch-action:manipulation}
-button{min-height:42px}
+.shell,main,.page,.card,.grid,.row,.field{min-width:0}
+button,input,select,textarea{touch-action:manipulation}
+button{min-height:42px;overflow-wrap:anywhere}
+input,select,textarea{min-width:0;max-width:100%;font-size:16px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-nav{min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
-nav button{flex:0 0 auto;min-height:44px}
 table{max-width:100%;border-collapse:collapse}
 td,th{overflow-wrap:anywhere}
-input,select,textarea{min-width:0}
-.coachAvatar iframe,#sportexThreeDFrame{max-width:100%}
-@media(max-width:850px){
-  .shell{display:flex;flex-direction:column;width:100%;min-height:calc(100dvh - 60px)}
-  header{position:sticky;top:0;z-index:20;gap:10px;padding:10px 14px;flex-wrap:wrap}
-  header>.row{gap:7px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
-  .brand{font-size:19px}
-  nav{position:sticky;top:0;z-index:15;display:flex;flex-wrap:nowrap;gap:5px;width:100%;padding:7px 10px;background:rgba(7,13,27,.96);border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  nav button{width:auto;max-width:none;margin:0;padding:10px 13px;flex:0 0 auto;white-space:nowrap}
-  main{width:100%;padding:16px;overflow:hidden}
+@media(max-width:900px){
+  .shell{display:flex;flex-direction:column;width:100%;min-height:100dvh}
+  header{position:relative;top:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 14px}
+  header>.row{width:100%;display:flex;justify-content:flex-start!important;align-items:center;gap:8px;flex-wrap:wrap}
+  .subbrand{display:none}
+  nav{position:relative;top:auto;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:100%;padding:9px;border:0;border-bottom:1px solid var(--line);background:rgba(7,13,27,.96);overflow:visible}
+  nav button{display:flex;align-items:center;width:100%;min-width:0;min-height:44px;margin:0;padding:9px 10px;text-align:left;white-space:normal;line-height:1.25;font-size:13px}
+  main{width:100%;padding:16px;overflow:visible}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{gap:12px;padding:20px}
+  .grid.two,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{align-items:flex-start;flex-wrap:wrap}
   .coachShell{width:100%;max-width:100%}
 }
 @media(max-width:600px){
-  header{align-items:flex-start;padding:10px 12px}
-  header>.row{justify-content:flex-start!important;width:100%}
-  header label[for="sportexLanguage"]{margin-left:auto}
-  #sportexLanguage{max-width:118px;min-width:100px!important}
-  #installSportex{font-size:12px;padding:7px 9px!important;min-height:38px}
-  .shell{min-height:calc(100dvh - 55px)}
-  nav{top:0;padding:6px 8px;gap:4px}
-  nav button{font-size:13px;padding:9px 11px;min-height:42px}
-  main{padding:12px}
-  h1{font-size:clamp(25px,7vw,34px)}
-  h2{font-size:18px}
-  .card{padding:14px;border-radius:14px}
-  .hero{padding:17px;border-radius:16px}
-  .hero p{font-size:14px}
-  .heroIcon,.subbrand{display:none}
-  .two,.three,.formgrid{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .stats .card{padding:12px}
-  .stat{font-size:clamp(22px,6vw,28px)}
-  .dayrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .photoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .row{gap:7px}
-  .row.between{align-items:flex-start}
-  .row>button{max-width:100%}
-  button{max-width:100%;white-space:normal}
-  input,select,textarea{font-size:16px;padding:11px}
-  .coachOverlay{padding:0;overscroll-behavior:contain}
-  .coachShell{margin:0 auto;min-height:100dvh;border-radius:0;padding:12px}
-  .coachTop{align-items:flex-start;flex-wrap:wrap}
-  .coachStage{grid-template-columns:minmax(0,1fr);gap:10px}
-  .coachAvatar{min-height:0;height: min(56vh,440px)}
-  .coachAvatar iframe{height: min(56vh,440px);min-height:280px}
-  .coachInstructions{padding:13px}
-  .coachControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .coachControls button{min-width:0;width:100%}
-  .welcomeProfile{align-items:flex-start!important}
-  .welcomeProfile>div:first-child{font-size:30px!important}
-}
-@media(max-width:380px){
-  main{padding:9px}
-  .card{padding:11px}
-  .stats{gap:7px}
-  .stats .card{padding:10px}
-  .stat{font-size:21px}
-  nav button{font-size:12px;padding:8px 10px}
-  .dayrow{grid-template-columns:minmax(0,1fr)}
-  .coachControls{grid-template-columns:minmax(0,1fr)}
-}
-@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
-  .coachStage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .coachAvatar,.coachAvatar iframe{height:65vh;min-height:220px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-
-/* Responsive renforcé SPORTEX : petits écrans, tablettes et grands écrans */
-@media (max-width: 850px) {
-  /* La barre de navigation reste sous l'en-tête sans le recouvrir. */
-  nav { position:relative; top:auto; z-index:4; }
-  main { overflow:visible; }
-  .shell { display:flex; flex-direction:column; }
-  .page { width:100%; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .hero { align-items:flex-start; flex-wrap:wrap; }
-  .hero > * { min-width:0; }
-  .coachStage { min-width:0; }
-}
-@media (max-width: 600px) {
-  html, body { max-width:100%; }
-  header { position:relative; top:auto; }
-  header > .row { gap:8px; }
-  header .brand { line-height:1.2; }
-  nav { position:relative; width:100%; max-width:100%; }
-  nav button { flex:0 0 auto; }
-  main { padding:12px; }
-  .grid, .two, .three, .formgrid { grid-template-columns:minmax(0,1fr); }
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .card, .hero, .notice, .coachInstructions { min-width:0; }
-  .row { min-width:0; }
-  .row.between { flex-wrap:wrap; }
-  .row > * { min-width:0; }
-  .row > button { flex:0 1 auto; }
-  .field { width:100%; }
-  .dayrow { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .photoGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  th, td { min-width:88px; }
-  pre, code { overflow-wrap:anywhere; white-space:pre-wrap; }
-  .coachAvatar iframe { width:100%; }
-}
-@media (max-width: 380px) {
-  header { padding:9px; }
-  header > .row { width:100%; }
-  #sportexLanguage { max-width:108px; min-width:90px!important; }
-  main { padding:9px; }
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .stats .card { padding:9px; }
-  .dayrow { grid-template-columns:minmax(0,1fr); }
-  nav button { padding:8px 9px; font-size:12px; }
-}
-@media (min-width: 851px) {
-  .shell { grid-template-columns:220px minmax(0,1fr); }
-  nav { position:sticky; top:78px; align-self:start; max-height:calc(100vh - 78px); overflow-y:auto; }
-  main { min-width:0; }
-}
-
-
-/* SPORTEX — adaptation complète téléphone, tablette et ordinateur */
-*,*::before,*::after{box-sizing:border-box}
-html{width:100%;max-width:100%;overflow-x:hidden}
-body{width:100%;max-width:100%;overflow-x:hidden}
-.shell{width:100%;max-width:1480px;grid-template-columns:220px minmax(0,1fr)}
-main{min-width:0;width:100%}
-.page{min-width:0;max-width:100%}
-.grid{min-width:0}
-.grid>*{min-width:0}
-.card{min-width:0;max-width:100%}
-img,video,iframe,canvas,svg{max-width:100%}
-input,select,textarea{max-width:100%;min-width:0}
-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.tableWrap,table{max-width:100%}
-@media (max-width: 900px){
-  .shell{display:flex;flex-direction:column;min-height:100dvh}
-  header{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
-  header>.row{display:flex;flex:1 1 100%;justify-content:flex-start!important;align-items:center;flex-wrap:wrap;gap:8px}
-  .subbrand{display:none}
-  nav{position:sticky;top:0;z-index:20;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;max-width:100%;padding:8px;background:rgba(7,13,27,.98);border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  nav button{display:block;flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:10px 13px;white-space:nowrap}
-  main{padding:16px;overflow:visible}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid.two,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{flex-wrap:wrap;align-items:flex-start}
-}
-@media (max-width: 600px){
   header{padding:10px 12px}
-  header>.row{width:100%;gap:7px}
-  #sportexLanguage{width:auto!important;min-width:0!important;max-width:125px}
-  #installSportex{flex:0 1 auto;min-height:40px;padding:8px 10px!important;font-size:12px}
-  nav{padding:6px;gap:4px}
-  nav button{min-height:42px;padding:9px 11px;font-size:13px}
-  main{padding:11px}
+  header>.row{gap:7px}
+  #sportexLanguage{width:auto!important;min-width:0!important;max-width:125px;padding:8px!important}
+  #installSportex{flex:1 1 auto;min-width:0;min-height:40px;padding:8px 10px!important;font-size:12px}
+  nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+  nav button{min-height:46px;padding:9px;font-size:12px}
+  main{padding:10px}
   .grid,.grid.two,.grid.three,.two,.three,.formgrid{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .card{padding:13px;border-radius:14px}
-  .hero{padding:15px;border-radius:15px;gap:10px}
+  .card{padding:12px;border-radius:14px}
+  .hero{padding:14px;border-radius:15px;gap:10px}
   .hero p{font-size:14px}
   h1{font-size:clamp(24px,7vw,34px);overflow-wrap:anywhere}
   h2{font-size:18px}
-  .row{min-width:0;gap:7px}
+  .row{gap:7px;min-width:0}
   .row.between{align-items:flex-start;flex-wrap:wrap}
   .row>*{min-width:0;max-width:100%}
   .field{width:100%;min-width:0}
@@ -205,32 +66,35 @@ button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .coachOverlay{padding:0}
   .coachShell{width:100%;max-width:100%;min-height:100dvh;margin:0;border-radius:0;padding:12px}
   .coachStage{grid-template-columns:minmax(0,1fr);gap:10px}
-  .coachAvatar{height:auto;min-height:260px}
-  .coachAvatar iframe{width:100%;height:min(58dvh,440px);min-height:280px}
+  .coachAvatar{height:auto;min-height:250px}
+  .coachAvatar iframe{width:100%;height:min(58dvh,440px);min-height:260px}
   .coachControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .coachControls button{width:100%;min-width:0}
   table{display:block;width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
   th,td{min-width:76px}
   pre{max-width:100%;overflow-x:auto}
+  .welcomeProfile{align-items:flex-start!important}
 }
-@media (max-width: 380px){
+@media(max-width:380px){
   header{padding:9px}
-  header>.row{gap:6px}
   #sportexLanguage{max-width:108px}
   #installSportex{font-size:11px;padding:7px!important}
   main{padding:8px}
+  nav{gap:5px;padding:7px}
+  nav button{font-size:11px;padding:8px;min-height:44px}
   .card{padding:10px}
   .stats{gap:6px}
   .stats .card{padding:9px}
   .stat{font-size:20px}
-  nav button{font-size:12px;padding:8px 9px}
   .dayrow,.coachControls{grid-template-columns:minmax(0,1fr)}
-  .photoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width: 901px){
+@media(min-width:901px){
   .shell{display:grid;grid-template-columns:220px minmax(0,1fr)}
   nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 78px);overflow-y:auto;overflow-x:hidden}
   main{padding:28px;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 </style>
