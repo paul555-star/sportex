@@ -1,10 +1,10 @@
-const CACHE_NAME = 'sportex-pwa-v8-nav-repair';
+const CACHE_NAME = 'sportex-pwa-v9-sportex-icon';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icons/sportex.svg',
+  
   './sportex-background.webp'
 ];
 self.addEventListener('install', event => {
