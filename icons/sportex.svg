@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10cfff"/><stop offset=".55" stop-color="#087cff"/><stop offset="1" stop-color="#a6ff00"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9c8e2"/></linearGradient></defs>
+<rect width="512" height="512" rx="84" fill="#041326"/><circle cx="256" cy="256" r="224" fill="#071b33" stroke="url(#g)" stroke-width="14"/><circle cx="256" cy="256" r="204" fill="none" stroke="#087cff" stroke-width="4" opacity=".65"/>
+<g transform="translate(52 94)"><circle cx="90" cy="82" r="65" fill="#f5f7fb" stroke="#39c9ff" stroke-width="7"/><path d="m90 43 28 20-11 34H73L62 63zM90 43 55 57m63 6 35 21m-46 13 11 40m-51-40-28 37" fill="none" stroke="#14253b" stroke-width="10" stroke-linejoin="round"/></g>
+<g transform="translate(278 94)"><circle cx="90" cy="82" r="65" fill="#f49a24" stroke="#ffd18b" stroke-width="7"/><path d="M25 82h130M90 17v130M43 36q95 45 95 92M137 36q-95 45-95 92" fill="none" stroke="#713c14" stroke-width="9"/></g>
+<g transform="translate(85 286)" fill="none" stroke="url(#g)" stroke-linecap="round"><path d="M65 48h212" stroke-width="22"/><path d="M75 5v86M45 18v60M267 5v86M297 18v60" stroke-width="23"/><path d="M29 29v38M313 29v38" stroke-width="17"/></g>
+<path d="M72 392h368" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+<text x="256" y="462" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="900" font-style="italic" letter-spacing="-4" fill="url(#t)" stroke="#061426" stroke-width="5" paint-order="stroke">SPORTEX</text>
+</svg>
