@@ -101,6 +101,59 @@ input,select,textarea{min-width:0}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Responsive renforcé SPORTEX : petits écrans, tablettes et grands écrans */
+@media (max-width: 850px) {
+  /* La barre de navigation reste sous l'en-tête sans le recouvrir. */
+  nav { position:relative; top:auto; z-index:4; }
+  main { overflow:visible; }
+  .shell { display:flex; flex-direction:column; }
+  .page { width:100%; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero { align-items:flex-start; flex-wrap:wrap; }
+  .hero > * { min-width:0; }
+  .coachStage { min-width:0; }
+}
+@media (max-width: 600px) {
+  html, body { max-width:100%; }
+  header { position:relative; top:auto; }
+  header > .row { gap:8px; }
+  header .brand { line-height:1.2; }
+  nav { position:relative; width:100%; max-width:100%; }
+  nav button { flex:0 0 auto; }
+  main { padding:12px; }
+  .grid, .two, .three, .formgrid { grid-template-columns:minmax(0,1fr); }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .card, .hero, .notice, .coachInstructions { min-width:0; }
+  .row { min-width:0; }
+  .row.between { flex-wrap:wrap; }
+  .row > * { min-width:0; }
+  .row > button { flex:0 1 auto; }
+  .field { width:100%; }
+  .dayrow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .photoGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  th, td { min-width:88px; }
+  pre, code { overflow-wrap:anywhere; white-space:pre-wrap; }
+  .coachAvatar iframe { width:100%; }
+}
+@media (max-width: 380px) {
+  header { padding:9px; }
+  header > .row { width:100%; }
+  #sportexLanguage { max-width:108px; min-width:90px!important; }
+  main { padding:9px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stats .card { padding:9px; }
+  .dayrow { grid-template-columns:minmax(0,1fr); }
+  nav button { padding:8px 9px; font-size:12px; }
+}
+@media (min-width: 851px) {
+  .shell { grid-template-columns:220px minmax(0,1fr); }
+  nav { position:sticky; top:78px; align-self:start; max-height:calc(100vh - 78px); overflow-y:auto; }
+  main { min-width:0; }
+}
+
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
