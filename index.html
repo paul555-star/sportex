@@ -212,8 +212,6 @@ header{position:sticky;top:0;z-index:5;background:rgba(7,13,27,.84);backdrop-fil
 </div>
 </div>
 <script>
-// Gestion prioritaire du bouton Coach Paul, même si une erreur survient plus bas dans le script.
-document.addEventListener('click',function(event){const button=event.target.closest&&event.target.closest('#startCoachButton');if(!button)return;event.preventDefault();event.stopImmediatePropagation();button.disabled=true;button.textContent='Ouverture du Coach Paul…';try{startCoachSession();}catch(err){console.error('SPORTEX Coach Paul:',err);alert('Le Coach Paul a rencontré une erreur : '+(err&&err.message?err.message:String(err)));}finally{button.disabled=false;button.textContent='Démarrer avec Coach Paul';}},true);
 // Langue de l'interface : traduction de la page via Google Translate.
 window.googleTranslateElementInit = function(){
   if(window.google && google.translate){
@@ -441,4 +439,7 @@ if (sportexInstallButton) {
   });
 }
 
+</script><script>
+// Gestion isolée du bouton Coach Paul : indépendante du script principal.
+document.addEventListener('click',function(event){var button=event.target.closest&&event.target.closest('#startCoachButton');if(!button)return;event.preventDefault();button.disabled=true;button.textContent='Ouverture du Coach Paul…';try{if(typeof window.startCoachSession!=='function'){alert('Le programme principal de SPORTEX ne s’est pas chargé correctement.');return;}window.startCoachSession();}catch(error){console.error('Coach Paul:',error);alert('Erreur Coach Paul : '+(error&&error.message?error.message:String(error)));}finally{button.disabled=false;button.textContent='Démarrer avec Coach Paul';}},true);
 </script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></body></html>
