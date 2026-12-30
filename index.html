@@ -98,8 +98,8 @@ td,th{overflow-wrap:anywhere}
 }
 
 
-.brandLogo{display:block;width:76px;height:76px;max-width:100%;object-fit:contain;flex:0 0 auto}
-@media(max-width:600px){.brandLogo{width:66px;height:66px}}
+.brandLogo{display:block;width:112px;height:112px;max-width:100%;object-fit:contain;flex:0 0 112px;overflow:visible}
+@media(max-width:600px){.brandLogo{width:88px;height:88px;flex-basis:88px}}
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
@@ -109,15 +109,17 @@ td,th{overflow-wrap:anywhere}
 
 </head>
 <body>
-<header><svg class="brandLogo" viewBox="0 0 256 256" role="img" aria-label="SPORTEX — logo sportif" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="sxg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19b8ff"/><stop offset="1" stop-color="#8dff19"/></linearGradient><linearGradient id="sxt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8bfd5"/></linearGradient></defs>
-<path d="M128 7 235 48v82c0 59-42 99-107 119C63 229 21 189 21 130V48z" fill="#081426" stroke="url(#sxg)" stroke-width="8"/>
-<path d="M42 59 128 27l86 32v70c0 43-29 76-86 96-57-20-86-53-86-96z" fill="#10233a" stroke="#1b9ff4" stroke-width="3"/>
-<g fill="none" stroke="url(#sxg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M73 78h110M88 63v30m-14-24v18m94-24v30m14-24v18"/><path d="M96 115c11-17 24-25 39-24 12 1 21 8 26 21"/></g>
-<path d="M105 113l22-16 23 16-8 36h-29z" fill="#147bd0" stroke="#68dfff" stroke-width="3"/><circle cx="128" cy="91" r="12" fill="#d8e9f6"/><path d="m104 135-22 27m70-27 22 27" stroke="#8dff19" stroke-width="10" stroke-linecap="round"/>
-<circle cx="62" cy="174" r="16" fill="#f3f7fc" stroke="#31b8ff" stroke-width="3"/><path d="m62 162 8 6-3 10H56l-3-10z" fill="#152a43"/><path d="m194 158 16 9v17l-16 9-16-9v-17z" fill="#ff9c28" stroke="#f7c46c" stroke-width="3"/>
-<path d="M42 207h172" stroke="url(#sxg)" stroke-width="4" stroke-linecap="round"/>
-<text x="128" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="900" font-style="italic" fill="url(#sxt)" stroke="#07101e" stroke-width="2" paint-order="stroke">SPORTEX</text>
+<header><svg class="brandLogo" viewBox="0 0 256 256" width="112" height="112" role="img" aria-label="SPORTEX — logo sportif" xmlns="http://www.w3.org/2000/svg" style="display:block;width:112px;height:112px;flex:0 0 112px;overflow:visible">
+<defs><linearGradient id="sportexShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13baff"/><stop offset="1" stop-color="#9cff16"/></linearGradient><linearGradient id="sportexWord" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7d2e8"/></linearGradient></defs>
+<path d="M128 5 239 45v82c0 65-42 105-111 124C59 232 17 192 17 127V45z" fill="#071629" stroke="url(#sportexShield)" stroke-width="8"/>
+<path d="M34 57 128 23l94 34v70c0 51-31 84-94 104-63-20-94-53-94-104z" fill="#102a45" stroke="#168fe0" stroke-width="3"/>
+<circle cx="128" cy="72" r="17" fill="#f2c6a0" stroke="#fff" stroke-width="2"/><path d="M111 69q2-23 20-22 14 2 15 18l-8-6-12 2-11 10z" fill="#172235"/>
+<path d="M98 111q4-22 30-22t30 22l-7 37h-46z" fill="#087ed1" stroke="#61d7ff" stroke-width="4"/>
+<path d="m105 105-20 18-13-15m79-3 20 18 13-15" fill="none" stroke="#f2c6a0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="m116 145-13 23m37-23 13 23" fill="none" stroke="#9cff16" stroke-width="12" stroke-linecap="round"/>
+<g stroke="#9cff16" stroke-width="7" stroke-linecap="round"><path d="M52 83h38"/><path d="M55 70v26M46 75v16M87 70v26M96 75v16"/></g>
+<circle cx="190" cy="88" r="22" fill="#f5a623" stroke="#fff" stroke-width="3"/><path d="m190 75 11 8-4 14h-14l-4-14zM190 75l-13 8m24 0 12 7m-16 7 7 13m-21-13-9 12" fill="none" stroke="#8b4a0c" stroke-width="3"/>
+<path d="M46 176h164" stroke="url(#sportexShield)" stroke-width="4" stroke-linecap="round"/>
+<text x="128" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" font-style="italic" letter-spacing="-1" fill="url(#sportexWord)" stroke="#06101e" stroke-width="2" paint-order="stroke">SPORTEX</text><path d="M77 224h102" stroke="#9cff16" stroke-width="4" stroke-linecap="round"/>
 </svg><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
 <div class="shell">
 <nav>
