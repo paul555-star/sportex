@@ -244,7 +244,7 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 function last7(){let start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-6);return start.toISOString().slice(0,10)}
 function inWeek(x){return x>=last7()&&x<=today()}
 function sum(arr,key){return arr.reduce((a,x)=>a+(Number(x[key])||0),0)}
-function ensureRewards(){db.rewards=db.rewards||{loginDates:[],points:0,completedWorkoutIds:[],badges:[]};db.rewards.loginDates=db.rewards.loginDates||[];db.rewards.completedWorkoutIds=db.rewards.completedWorkoutIds||[];db.rewards.badges=db.rewards.badges||[];db.rewards.stepGoalDates=db.rewards.stepGoalDates||[];}
+function ensureRewards(){db.rewards=db.rewards||{loginDates:[],points:0,completedWorkoutIds:[],badges:[],stepGoalDates:[],restDays:[]};db.rewards.loginDates=db.rewards.loginDates||[];db.rewards.completedWorkoutIds=db.rewards.completedWorkoutIds||[];db.rewards.badges=db.rewards.badges||[];db.rewards.stepGoalDates=db.rewards.stepGoalDates||[];db.rewards.restDays=db.rewards.restDays||[];}
 function dateOffset(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
 function currentStreak(){ensureRewards();const dates=[...new Set(db.rewards.loginDates)].sort().reverse();let count=0,expected=today();for(const d of dates){if(d===expected){count++;expected=dateOffset(expected,-1)}else if(d<expected)break;}return count;}
 function awardBadge(id,title,icon){ensureRewards();if(!db.rewards.badges.some(b=>b.id===id))db.rewards.badges.push({id,title,icon,date:today()});}
