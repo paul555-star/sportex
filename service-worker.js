@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v4-coach-fix';
+const CACHE_NAME = 'sportex-pwa-v5-rewards-init';
 const APP_SHELL = [
   './',
   './index.html',
