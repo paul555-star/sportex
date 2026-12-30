@@ -154,6 +154,85 @@ input,select,textarea{min-width:0}
   main { min-width:0; }
 }
 
+
+/* SPORTEX — adaptation complète téléphone, tablette et ordinateur */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;overflow-x:hidden}
+.shell{width:100%;max-width:1480px;grid-template-columns:220px minmax(0,1fr)}
+main{min-width:0;width:100%}
+.page{min-width:0;max-width:100%}
+.grid{min-width:0}
+.grid>*{min-width:0}
+.card{min-width:0;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+input,select,textarea{max-width:100%;min-width:0}
+button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.tableWrap,table{max-width:100%}
+@media (max-width: 900px){
+  .shell{display:flex;flex-direction:column;min-height:100dvh}
+  header{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header>.row{display:flex;flex:1 1 100%;justify-content:flex-start!important;align-items:center;flex-wrap:wrap;gap:8px}
+  .subbrand{display:none}
+  nav{position:sticky;top:0;z-index:20;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;max-width:100%;padding:8px;background:rgba(7,13,27,.98);border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  nav button{display:block;flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:10px 13px;white-space:nowrap}
+  main{padding:16px;overflow:visible}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.two,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{flex-wrap:wrap;align-items:flex-start}
+}
+@media (max-width: 600px){
+  header{padding:10px 12px}
+  header>.row{width:100%;gap:7px}
+  #sportexLanguage{width:auto!important;min-width:0!important;max-width:125px}
+  #installSportex{flex:0 1 auto;min-height:40px;padding:8px 10px!important;font-size:12px}
+  nav{padding:6px;gap:4px}
+  nav button{min-height:42px;padding:9px 11px;font-size:13px}
+  main{padding:11px}
+  .grid,.grid.two,.grid.three,.two,.three,.formgrid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{padding:13px;border-radius:14px}
+  .hero{padding:15px;border-radius:15px;gap:10px}
+  .hero p{font-size:14px}
+  h1{font-size:clamp(24px,7vw,34px);overflow-wrap:anywhere}
+  h2{font-size:18px}
+  .row{min-width:0;gap:7px}
+  .row.between{align-items:flex-start;flex-wrap:wrap}
+  .row>*{min-width:0;max-width:100%}
+  .field{width:100%;min-width:0}
+  .dayrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .photoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .coachOverlay{padding:0}
+  .coachShell{width:100%;max-width:100%;min-height:100dvh;margin:0;border-radius:0;padding:12px}
+  .coachStage{grid-template-columns:minmax(0,1fr);gap:10px}
+  .coachAvatar{height:auto;min-height:260px}
+  .coachAvatar iframe{width:100%;height:min(58dvh,440px);min-height:280px}
+  .coachControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .coachControls button{width:100%;min-width:0}
+  table{display:block;width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  th,td{min-width:76px}
+  pre{max-width:100%;overflow-x:auto}
+}
+@media (max-width: 380px){
+  header{padding:9px}
+  header>.row{gap:6px}
+  #sportexLanguage{max-width:108px}
+  #installSportex{font-size:11px;padding:7px!important}
+  main{padding:8px}
+  .card{padding:10px}
+  .stats{gap:6px}
+  .stats .card{padding:9px}
+  .stat{font-size:20px}
+  nav button{font-size:12px;padding:8px 9px}
+  .dayrow,.coachControls{grid-template-columns:minmax(0,1fr)}
+  .photoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width: 901px){
+  .shell{display:grid;grid-template-columns:220px minmax(0,1fr)}
+  nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 78px);overflow-y:auto;overflow-x:hidden}
+  main{padding:28px;overflow:visible}
+}
+
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
