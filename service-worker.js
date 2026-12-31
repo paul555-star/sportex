@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v20-mobile-palette-forcee';
+const CACHE_NAME = 'sportex-pwa-v21-coach-name-dynamique';
 const APP_SHELL = [
   './',
   './index.html',
