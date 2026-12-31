@@ -100,6 +100,18 @@ td,th{overflow-wrap:anywhere}
 
 .brandLogo{display:block;width:220px;height:auto;max-width:100%;object-fit:contain;flex:0 0 auto}
 @media(max-width:600px){.brandLogo{width:132px;height:auto}}
+
+/* Défis & récompenses : disposition mobile horizontale, sans modifier le bureau */
+@media(max-width:600px){
+  #rewards .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #rewards .stats>.card{min-width:0;padding:10px;display:flex;flex-direction:column;justify-content:center;min-height:88px}
+  #rewards .stats .statLabel{font-size:11px;line-height:1.25}
+  #rewards .stats .stat{font-size:clamp(18px,5vw,24px);line-height:1.2;overflow-wrap:anywhere}
+  #rewards #rewardBadges{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #rewards .card>.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #rewards .card>.grid.two .entry{min-width:0;overflow-wrap:anywhere}
+  #rewards .card>.grid.two button{width:100%;padding:8px 6px;font-size:11px}
+}
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
