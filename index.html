@@ -164,6 +164,27 @@ body.sportex-menu-open #mainNav{
   body.sportex-menu-open #mainNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:11px}
 }
 
+
+/* Correctif couleurs mobile SPORTEX : aussi actif en mode site ordinateur */
+@media (max-width:1200px), (pointer:coarse){
+  body{background:#080f1d!important}
+  .card,.panel,.exerciseTile{
+    background:linear-gradient(135deg,#203b5b 0%,#142943 100%)!important;
+    border:1px solid #6488ae!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.32)!important;
+  }
+  .hero{
+    background:linear-gradient(120deg,#24496d,#172f4d)!important;
+    border:1px solid #7da5cc!important;
+  }
+  .notice{background:#19485b!important;border:1px solid #62a9c2!important;color:#f1fbff!important}
+  .pill{background:#365777!important;border:1px solid #86a8c9!important;color:#fff!important}
+  button:not(#sportexMenuToggle):not(.secondary){background-color:#b8e65a!important;color:#17210b!important}
+  button.secondary{background:#294969!important;border:1px solid #789bc0!important;color:#fff!important}
+  .exerciseTile{background:linear-gradient(135deg,#2b5278,#193653)!important}
+  .progress{background:#405a78!important}
+  .progress span{background:linear-gradient(90deg,#b8e65a,#55cba0)!important}
+}
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
