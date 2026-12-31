@@ -204,6 +204,55 @@ body.sportex-menu-open #mainNav button:hover{
   color:#ffffff!important;
   border-color:#9bc9f1!important;
 }
+
+/* Correctif couleurs mobile SPORTEX : palette renforcée et forcée */
+@media screen and (max-width: 1200px), screen and (pointer: coarse) {
+  html, body { background: #091426 !important; color: #f3f7ff !important; }
+  :root { --panel:#1b3554 !important; --panel2:#25496d !important; --line:#6b9ac7 !important; --blue:#82c4ff !important; --muted:#c5d7ea !important; }
+  .card, .panel, .exerciseTile, .presetCard, .welcomeProfile {
+    background: linear-gradient(135deg,#28547c 0%,#193653 100%) !important;
+    border: 1px solid #75a9d5 !important;
+    color: #f5f9ff !important;
+    box-shadow: 0 5px 16px rgba(0,0,0,.34) !important;
+  }
+  .hero {
+    background: linear-gradient(120deg,#326b98 0%,#1d456b 100%) !important;
+    border: 1px solid #91c8ef !important;
+    color: #ffffff !important;
+  }
+  .notice {
+    background: #205a70 !important;
+    border: 1px solid #70c0d8 !important;
+    color: #f5fcff !important;
+  }
+  .pill {
+    background: #426b91 !important;
+    border: 1px solid #91b9db !important;
+    color: #ffffff !important;
+  }
+  nav button, body.sportex-menu-open #mainNav button {
+    background: linear-gradient(135deg,#326b98,#20496f) !important;
+    border: 1px solid #83b5dd !important;
+    color: #ffffff !important;
+  }
+  nav button.active, nav button:focus, body.sportex-menu-open #mainNav button.active {
+    background: linear-gradient(135deg,#4b91c4,#2d6594) !important;
+    border-color: #c0e4ff !important;
+    color: #ffffff !important;
+  }
+  button:not(#sportexMenuToggle):not(.secondary) {
+    background: #b8e65a !important;
+    color: #17210b !important;
+    border: 1px solid #d1f58a !important;
+  }
+  button.secondary {
+    background: #315779 !important;
+    border: 1px solid #80add2 !important;
+    color: #ffffff !important;
+  }
+  .progress { background: #496987 !important; }
+  .progress span { background: linear-gradient(90deg,#b8e65a,#62d7b2) !important; }
+}
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
