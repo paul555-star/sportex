@@ -1,9 +1,9 @@
-const CACHE_NAME = 'sportex-pwa-v10-centered-sportex-icon';
+const CACHE_NAME = 'sportex-pwa-v11-exact-sportex-logo';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/sportex.svg',
+  './icons/sportex-exact.webp',
   
   './sportex-background.webp'
 ];
