@@ -112,6 +112,26 @@ td,th{overflow-wrap:anywhere}
   #rewards .card>.grid.two .entry{min-width:0;overflow-wrap:anywhere}
   #rewards .card>.grid.two button{width:100%;padding:8px 6px;font-size:11px}
 }
+
+/* Menu principal SPORTEX : navigation accessible depuis le bouton supérieur */
+#sportexMenuToggle{flex:0 0 auto;min-height:42px}
+.headerGreeting{font-weight:850;color:var(--text);font-size:14px;line-height:1.3;max-width:310px}
+.shell{grid-template-columns:minmax(0,1fr)}
+#mainNav{display:none}
+body.sportex-menu-open .shell{grid-template-columns:220px minmax(0,1fr)}
+body.sportex-menu-open #mainNav{display:block}
+@media(max-width:900px){
+  header{justify-content:flex-start;gap:10px}
+  .headerGreeting{flex:1 1 180px;font-size:12px}
+  body.sportex-menu-open .shell{display:flex;flex-direction:column}
+  body.sportex-menu-open #mainNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;padding:9px;overflow:visible}
+}
+@media(max-width:600px){
+  header{align-items:center;gap:8px}
+  #sportexMenuToggle{padding:9px 12px;min-height:42px}
+  .headerGreeting{font-size:11px;max-width:none}
+  header>.row{width:100%}
+}
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
@@ -121,9 +141,9 @@ td,th{overflow-wrap:anywhere}
 
 </head>
 <body>
-<header><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
+<header><button id="sportexMenuToggle" class="secondary" type="button" aria-controls="mainNav" aria-expanded="false" onclick="toggleSportexMenu()">☰ Menu</button><div class="headerGreeting">Bonjour, je m’appelle Paul — ton coach personnel SPORTEX</div><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
 <div class="shell">
-<nav>
+<nav id="mainNav" aria-label="Menu principal">
 <button class="active" data-page="home">⌂   Accueil</button>
 <button data-page="profile">⚙   Profil</button>
 <button data-page="workouts">▤   Entraînements</button>
@@ -393,7 +413,9 @@ function deleteSportexProfile(){
  persistProfiles();renderProfileManager();profileFormFill();refresh();renderCustomDraft();renderPresetRoutines();renderExercisePlan();
 }
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='threeD'){requestAnimationFrame(()=>requestAnimationFrame(()=>{const frame=document.getElementById('sportexThreeDFrame');if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded='1';}}));}if(id==='weekly')renderWeekly();if(id==='global')renderGlobalTracking();if(id==='nutrition'){renderFood();renderMealAdvice()}if(id==='health'){renderHealthAdvice();renderHealthHistory()}if(id==='rewards')renderRewards();if(id==='planning')renderPlanning();if(id==='series'){renderCustomRoutines();updateMedicalNotices();}}
+
+function toggleSportexMenu(){const open=document.body.classList.toggle('sportex-menu-open');const button=document.getElementById('sportexMenuToggle');if(button){button.setAttribute('aria-expanded',String(open));button.textContent=open?'✕ Fermer':'☰ Menu';}}
+function go(id){if(document.body.classList.contains('sportex-menu-open')){document.body.classList.remove('sportex-menu-open');const menuButton=document.getElementById('sportexMenuToggle');if(menuButton){menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰ Menu';}}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='threeD'){requestAnimationFrame(()=>requestAnimationFrame(()=>{const frame=document.getElementById('sportexThreeDFrame');if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded='1';}}));}if(id==='weekly')renderWeekly();if(id==='global')renderGlobalTracking();if(id==='nutrition'){renderFood();renderMealAdvice()}if(id==='health'){renderHealthAdvice();renderHealthHistory()}if(id==='rewards')renderRewards();if(id==='planning')renderPlanning();if(id==='series'){renderCustomRoutines();updateMedicalNotices();}}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));window.go=go;
 function last7(){let start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-6);return start.toISOString().slice(0,10)}
 function inWeek(x){return x>=last7()&&x<=today()}
