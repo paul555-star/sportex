@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v16-strong-mobile-colors';
+const CACHE_NAME = 'sportex-pwa-v17-balanced-mobile-colors';
 const APP_SHELL = [
   './',
   './index.html',
