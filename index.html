@@ -115,7 +115,9 @@ td,th{overflow-wrap:anywhere}
 
 /* Menu SPORTEX fixe en bas, avec identité visuelle de l'application */
 #sportexMenuToggle{
-  position:fixed;z-index:1001;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:inline-flex!important;align-items:center;justify-content:center;visibility:visible!important;
+  position:fixed!important;z-index:2147483647!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:16px!important;transform:translateX(-50%)!important;
   min-height:54px;min-width:150px;padding:12px 25px;border:1px solid #b8ff4d;border-radius:999px;
   background:linear-gradient(135deg,#b8ff4d,#79d629);color:#101827;font-size:16px;font-weight:900;
   box-shadow:0 8px 28px rgba(0,0,0,.38),0 0 18px rgba(184,255,77,.22);cursor:pointer
