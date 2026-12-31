@@ -144,6 +144,7 @@ td,th{overflow-wrap:anywhere}
 </section>
 <section class="page" id="profile">
 <div class="eyebrow">Personnalisation</div><h1>Ton profil</h1><p class="muted">Ces informations aident à organiser tes objectifs. Tu peux les modifier à tout moment.</p>
+<div class="card" style="margin-bottom:14px"><h2>Profils sur cet appareil</h2><p class="small">Chaque profil possède ses propres objectifs, entraînements, données et restrictions de santé.</p><div class="field"><label for="profileSelect">Profil actif</label><select id="profileSelect" onchange="switchSportexProfile(this.value)"></select><span class="small" id="profileCount"></span></div><div class="field"><label for="newProfileName">Créer un autre profil</label><input id="newProfileName" maxlength="40" placeholder="Prénom ou nom du profil"/></div><button type="button" onclick="createSportexProfile()">Créer le profil</button> <button type="button" class="secondary" onclick="deleteSportexProfile()">Supprimer le profil actif</button><p class="small">Important : les profils sont séparés uniquement dans ce navigateur et sur cet appareil. Ce n’est pas encore un compte avec mot de passe ni une synchronisation en ligne. Ne partage pas un appareil non sécurisé pour des données personnelles.</p></div>
 <div class="card"><form id="profileForm"><div class="formgrid">
 <div class="field"><label for="pName">Prénom</label><input id="pName" placeholder="Ton prénom"/></div>
 <div class="field"><label for="pAge">Âge</label><input id="pAge" max="100" min="5" type="number" value="12"/></div>
@@ -322,9 +323,63 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(selector){selector.value=localStorage.getItem('sportex_language')||'fr';selector.addEventListener('change',()=>applySportexLanguage(selector.value));}
 });
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
-const DBKEY='sportex_v2_data';let db={profile:{},workouts:[],measures:[],food:[],steps:[],sleep:[],photos:[],customRoutines:[],healthReports:[],plans:[]};
-function load(){try{const old=JSON.parse(localStorage.getItem(DBKEY)||'null');if(old)db={...db,...old}}catch(e){}}
-function save(){try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){console.warn('SPORTEX : sauvegarde locale indisponible',e);alert("Les changements sont visibles pour cette session, mais le navigateur n'a pas pu les sauvegarder. Vérifie l'espace disponible ou les paramètres de confidentialité.")}refresh()}
+const DBKEY='sportex_v2_data',PROFILES_KEY='sportex_profiles_v1',ACTIVE_PROFILE_KEY='sportex_active_profile_v1';
+let db={profile:{},workouts:[],measures:[],food:[],steps:[],sleep:[],photos:[],customRoutines:[],healthReports:[],plans:[]};
+let sportexProfiles=[],activeProfileId='';
+function emptyProfileData(){return {profile:{},workouts:[],measures:[],food:[],steps:[],sleep:[],photos:[],customRoutines:[],healthReports:[],plans:[]}}
+function load(){
+ try{
+  const savedProfiles=JSON.parse(localStorage.getItem(PROFILES_KEY)||'null');
+  if(Array.isArray(savedProfiles)&&savedProfiles.length){
+   sportexProfiles=savedProfiles;activeProfileId=localStorage.getItem(ACTIVE_PROFILE_KEY)||sportexProfiles[0].id;
+   if(!sportexProfiles.some(p=>p.id===activeProfileId))activeProfileId=sportexProfiles[0].id;
+   const active=sportexProfiles.find(p=>p.id===activeProfileId);db={...emptyProfileData(),...(active.data||{})};
+  }else{
+   const legacy=JSON.parse(localStorage.getItem(DBKEY)||'null');
+   const id='profile-'+Date.now();
+   sportexProfiles=[{id,name:(legacy&&legacy.profile&&legacy.profile.name)||'Profil principal',data:{...emptyProfileData(),...(legacy||{})}}];
+   activeProfileId=id;db={...emptyProfileData(),...(legacy||{})};persistProfiles();
+  }
+  localStorage.setItem(ACTIVE_PROFILE_KEY,activeProfileId);
+  renderProfileManager();
+ }catch(e){console.warn('Chargement des profils SPORTEX',e)}
+}
+function persistProfiles(){
+ const i=sportexProfiles.findIndex(p=>p.id===activeProfileId);
+ if(i>=0)sportexProfiles[i].data=db;
+ localStorage.setItem(PROFILES_KEY,JSON.stringify(sportexProfiles));
+ localStorage.setItem(ACTIVE_PROFILE_KEY,activeProfileId);
+}
+function save(){
+ try{persistProfiles();localStorage.setItem(DBKEY,JSON.stringify(db))}
+ catch(e){console.warn('SPORTEX : sauvegarde locale indisponible',e);alert("Les changements sont visibles pour cette session, mais le navigateur n'a pas pu les sauvegarder. Vérifie l'espace disponible ou les paramètres de confidentialité.")}
+ refresh()
+}
+function renderProfileManager(){
+ const select=$('profileSelect'),status=$('profileCount');if(!select)return;
+ select.innerHTML=sportexProfiles.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)+'</option>').join('');
+ select.value=activeProfileId;if(status)status.textContent=sportexProfiles.length+' profil(s) sur cet appareil';
+}
+function createSportexProfile(){
+ const field=$('newProfileName'),name=(field&&field.value||'').trim();
+ if(!name){alert('Entre un prénom ou un nom de profil.');return}
+ if(sportexProfiles.length>=20){alert('La limite de 20 profils sur cet appareil est atteinte.');return}
+ const id='profile-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ persistProfiles();sportexProfiles.push({id,name,data:emptyProfileData()});activeProfileId=id;db=emptyProfileData();
+ try{persistProfiles();if(field)field.value='';renderProfileManager();profileFormFill();refresh();renderCustomDraft();renderPresetRoutines();renderExercisePlan();}catch(e){alert('Impossible de créer ce profil : espace de stockage insuffisant.')}
+}
+function switchSportexProfile(id){
+ if(!sportexProfiles.some(p=>p.id===id)||id===activeProfileId)return;
+ try{persistProfiles();activeProfileId=id;db={...emptyProfileData(),...(sportexProfiles.find(p=>p.id===id).data||{})};persistProfiles();renderProfileManager();profileFormFill();refresh();renderCustomDraft();renderPresetRoutines();renderExercisePlan();}
+ catch(e){alert('Impossible de changer de profil. Vérifie le stockage du navigateur.')}
+}
+function deleteSportexProfile(){
+ if(sportexProfiles.length<=1){alert('Il faut conserver au moins un profil.');return}
+ const current=sportexProfiles.find(p=>p.id===activeProfileId);
+ if(!confirm('Supprimer le profil « '+current.name+' » et toutes ses données enregistrées sur cet appareil ? Cette action est définitive.'))return;
+ sportexProfiles=sportexProfiles.filter(p=>p.id!==activeProfileId);activeProfileId=sportexProfiles[0].id;db={...emptyProfileData(),...(sportexProfiles[0].data||{})};
+ persistProfiles();renderProfileManager();profileFormFill();refresh();renderCustomDraft();renderPresetRoutines();renderExercisePlan();
+}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='threeD'){requestAnimationFrame(()=>requestAnimationFrame(()=>{const frame=document.getElementById('sportexThreeDFrame');if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded='1';}}));}if(id==='weekly')renderWeekly();if(id==='global')renderGlobalTracking();if(id==='nutrition'){renderFood();renderMealAdvice()}if(id==='health'){renderHealthAdvice();renderHealthHistory()}if(id==='rewards')renderRewards();if(id==='planning')renderPlanning();if(id==='series'){renderCustomRoutines();updateMedicalNotices();}}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));window.go=go;
