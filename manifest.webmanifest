@@ -12,9 +12,9 @@
   "theme_color": "#0b1020",
   "icons": [
     {
-      "src": "icons/sportex-exact.webp",
-      "sizes": "256x171",
-      "type": "image/webp",
+      "src": "./SPORTEX_APPLICATION_LANGUES%20(2)/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
