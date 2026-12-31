@@ -113,18 +113,20 @@ td,th{overflow-wrap:anywhere}
   #rewards .card>.grid.two button{width:100%;padding:8px 6px;font-size:11px}
 }
 
-/* Couleurs mobiles SPORTEX : contraste renforcé et teintes plus vives */
-@media(max-width:600px){
-  :root{--panel:rgba(9,18,35,.98);--panel2:rgba(15,31,55,.98);--lime:#d7ff35;--line:#526b8c;--blue:#35baff;--muted:#c0cee2}
-  .card{background:linear-gradient(145deg,#172b49,#0c1b32)!important;border:1px solid #52739a!important;box-shadow:0 5px 18px rgba(0,0,0,.32)}
-  .hero{background:linear-gradient(120deg,#142b49,#0b1b33)!important;border:1px solid #6689b5!important;box-shadow:0 8px 24px rgba(0,0,0,.38)}
-  .notice{background:#123b4b!important;border:1px solid #27b9d7!important;color:#e4fbff!important}
-  .pill{background:#30496b!important;border:1px solid #6e91bb!important;color:#fff!important}
-  button.secondary{background:#1b3556!important;border:1px solid #6386b2!important;color:#fff!important}
-  nav button.active,nav button:hover{background:#29486d!important;color:#e0ff55!important;border:1px solid #8abaff}
-  .exerciseTile{background:linear-gradient(145deg,#1d3c60,#102440)!important;border-color:#628bb8!important;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-  .progress{background:#354b69!important}
-  .progress span{background:linear-gradient(90deg,#b7f52b,#38dc9b)!important}
+/* Couleurs mobiles SPORTEX : couleurs saturées et cartes bien contrastées */
+@media(max-width:900px){
+  :root{--panel:#101f38;--panel2:#193657;--lime:#dfff00;--line:#6486ad;--blue:#28c7ff;--muted:#d0def0}
+  body{background-color:#050b18}
+  .card{background:linear-gradient(135deg,#1b3658 0%,#102542 100%)!important;border:2px solid #527eae!important;box-shadow:0 6px 20px rgba(0,0,0,.42)!important}
+  .hero{background:linear-gradient(120deg,#173b60,#102746)!important;border:2px solid #78a8db!important;box-shadow:0 8px 24px rgba(0,0,0,.42)!important}
+  .notice{background:#07516a!important;border:2px solid #20cfff!important;color:#fff!important}
+  .pill{background:#365b85!important;border:1px solid #91baff!important;color:#fff!important}
+  button:not(#sportexMenuToggle){background-color:#dfff00;color:#101827}
+  button.secondary{background:#21466e!important;border:1px solid #8bbcff!important;color:#fff!important}
+  nav button.active,nav button:hover{background:#315b87!important;color:#eaff70!important;border:1px solid #a8d1ff!important}
+  .exerciseTile{background:linear-gradient(135deg,#24517a,#123252)!important;border:2px solid #79aee0!important;box-shadow:0 5px 16px rgba(0,0,0,.38)!important}
+  .progress{background:#405d7e!important}
+  .progress span{background:linear-gradient(90deg,#dfff00,#00e6a8)!important}
 }
 /* Menu SPORTEX fixe en bas, avec identité visuelle de l'application */
 #sportexMenuToggle{
