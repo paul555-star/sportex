@@ -113,25 +113,39 @@ td,th{overflow-wrap:anywhere}
   #rewards .card>.grid.two button{width:100%;padding:8px 6px;font-size:11px}
 }
 
-/* Menu principal SPORTEX : navigation accessible depuis le bouton supérieur */
-#sportexMenuToggle{flex:0 0 auto;min-height:42px}
+/* Menu SPORTEX fixe en bas, avec identité visuelle de l'application */
+#sportexMenuToggle{
+  position:fixed;z-index:1001;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  min-height:54px;min-width:150px;padding:12px 25px;border:1px solid #b8ff4d;border-radius:999px;
+  background:linear-gradient(135deg,#b8ff4d,#79d629);color:#101827;font-size:16px;font-weight:900;
+  box-shadow:0 8px 28px rgba(0,0,0,.38),0 0 18px rgba(184,255,77,.22);cursor:pointer
+}
+#sportexMenuToggle:hover{filter:brightness(1.08)}
 .headerGreeting{font-weight:850;color:var(--text);font-size:14px;line-height:1.3;max-width:310px}
 .shell{grid-template-columns:minmax(0,1fr)}
 #mainNav{display:none}
-body.sportex-menu-open .shell{grid-template-columns:220px minmax(0,1fr)}
-body.sportex-menu-open #mainNav{display:block}
+body.sportex-menu-open #mainNav{
+  display:grid;position:fixed;z-index:1000;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);
+  transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(65vh,520px);overflow-y:auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;border:1px solid rgba(184,255,77,.5);
+  border-radius:18px;background:var(--panel,#111827);box-shadow:0 12px 36px rgba(0,0,0,.45)
+}
+@media(min-width:901px){
+  body.sportex-menu-open #mainNav{grid-template-columns:repeat(3,minmax(0,1fr));width:min(720px,calc(100vw - 40px))}
+}
 @media(max-width:900px){
   header{justify-content:flex-start;gap:10px}
   .headerGreeting{flex:1 1 180px;font-size:12px}
-  body.sportex-menu-open .shell{display:flex;flex-direction:column}
-  body.sportex-menu-open #mainNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;padding:9px;overflow:visible}
+  body.sportex-menu-open .shell{display:block}
 }
 @media(max-width:600px){
   header{align-items:center;gap:8px}
-  #sportexMenuToggle{padding:9px 12px;min-height:42px}
+  #sportexMenuToggle{min-height:50px;min-width:140px;padding:10px 22px;font-size:15px}
   .headerGreeting{font-size:11px;max-width:none}
   header>.row{width:100%}
+  body.sportex-menu-open #mainNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:11px}
 }
+
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
@@ -141,7 +155,8 @@ body.sportex-menu-open #mainNav{display:block}
 
 </head>
 <body>
-<header><button id="sportexMenuToggle" class="secondary" type="button" aria-controls="mainNav" aria-expanded="false" onclick="toggleSportexMenu()">☰ Menu</button><div class="headerGreeting">Bonjour, je m’appelle Paul — ton coach personnel SPORTEX</div><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
+<header><div class="headerGreeting">Bonjour, je m’appelle Paul — ton coach personnel SPORTEX</div><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
+<button id="sportexMenuToggle" type="button" aria-controls="mainNav" aria-expanded="false" onclick="toggleSportexMenu()">☰ MENU SPORTEX</button>
 <div class="shell">
 <nav id="mainNav" aria-label="Menu principal">
 <button class="active" data-page="home">⌂   Accueil</button>
