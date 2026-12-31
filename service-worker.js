@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v13-original-sx-icon';
+const CACHE_NAME = 'sportex-pwa-v14-menu-fixed';
 const APP_SHELL = [
   './',
   './index.html',
