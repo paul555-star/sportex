@@ -262,7 +262,7 @@ body.sportex-menu-open #mainNav button:hover{
 
 </head>
 <body>
-<header><div class="headerGreeting">Bonjour, je m’appelle Paul — ton coach personnel SPORTEX</div><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
+<header><div class="headerGreeting" id="headerCoachGreeting">Bonjour, je m’appelle Paul — ton coach personnel SPORTEX</div><div class="row" style="justify-content:flex-end"><div class="subbrand">TON ESPACE SPORTIF PERSONNEL</div><label for="sportexLanguage" class="small" style="color:var(--muted)">🌐 Langue</label><select id="sportexLanguage" aria-label="Choisir la langue" style="width:auto;min-width:125px;padding:8px"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select><div id="google_translate_element" style="display:none"></div><button id="installSportex" class="secondary" type="button" style="padding:8px 11px">＋ Installer SPORTEX</button></div></header>
 <button id="sportexMenuToggle" type="button" aria-controls="mainNav" aria-expanded="false" onclick="toggleSportexMenu()">☰ MENU SPORTEX</button>
 <div class="shell">
 <nav id="mainNav" aria-label="Menu principal">
@@ -568,7 +568,7 @@ const KNEE_RESTRICTION_ALTERNATIVES=[
 ];
 function getAvailablePlanItems(plan){return hasPersonalKneeRestriction()?KNEE_RESTRICTION_ALTERNATIVES:plan.items;}
 function updateMedicalNotices(){const restricted=hasPersonalKneeRestriction();const home=$('medicalHomeNotice'),ex=$('exerciseMedicalNotice'),custom=$('customMedicalNotice');const msg='<b>⚠ Consigne enregistrée : éviter de plier le genou.</b><br>Les programmes remplacent leurs exercices par une sélection de mouvements du haut du corps prévus sans mouvement des genoux. Vérifie avec ton médecin ou kiné que ces mouvements et la position allongée te conviennent avant de les faire.';if(home){home.style.display=restricted?'block':'none';home.innerHTML=restricted?msg:'';}if(ex){ex.style.display=restricted?'block':'none';ex.innerHTML=restricted?msg:'';}if(custom)custom.style.display='none';const status=$('healthRestrictionStatus');if(status){status.style.display=restricted?'block':'none';status.innerHTML=restricted?msg+'<div style="margin-top:10px"><button type="button" class="secondary" onclick="clearHealthRestriction()">Modifier cette consigne</button></div>':'';}}
-function profileFormFill(){let p=db.profile;[['pName','name'],['pCoachName','coachName'],['pAge','age'],['pWeight','weight'],['pHeight','height'],['pGoal','goal'],['pLevel','level'],['pDays','days'],['pEquipment','equipment'],['pStepsGoal','stepsGoal'],['pProteinGoal','proteinGoal'],['pCalorieGoal','calorieGoal'],['pWorkoutGoal','workoutGoal'],['pSports','sports'],['pDuration','duration'],['pPlaces','places'],['pMedical','medical'],['pMedicalClearance','medicalClearance']].forEach(([id,k])=>{if(p[k]!==undefined){if($(id).type==='checkbox')$(id).checked=!!p[k];else $(id).value=p[k]}})}
+function profileFormFill(){let p=db.profile;[['pName','name'],['pCoachName','coachName'],['pAge','age'],['pWeight','weight'],['pHeight','height'],['pGoal','goal'],['pLevel','level'],['pDays','days'],['pEquipment','equipment'],['pStepsGoal','stepsGoal'],['pProteinGoal','proteinGoal'],['pCalorieGoal','calorieGoal'],['pWorkoutGoal','workoutGoal'],['pSports','sports'],['pDuration','duration'],['pPlaces','places'],['pMedical','medical'],['pMedicalClearance','medicalClearance']].forEach(([id,k])=>{if(p[k]!==undefined){if($(id).type==='checkbox')$(id).checked=!!p[k];else $(id).value=p[k]}});updateCoachNameUI()}
 function saveProfile(e){
   if(e) e.preventDefault();
   const mapping=[['pName','name'],['pCoachName','coachName'],['pAge','age'],['pWeight','weight'],['pHeight','height'],['pGoal','goal'],['pLevel','level'],['pDays','days'],['pEquipment','equipment'],['pStepsGoal','stepsGoal'],['pProteinGoal','proteinGoal'],['pCalorieGoal','calorieGoal'],['pWorkoutGoal','workoutGoal'],['pSports','sports'],['pDuration','duration'],['pPlaces','places'],['pMedical','medical'],['pMedicalClearance','medicalClearance']];
@@ -585,6 +585,7 @@ function saveProfile(e){
   }
   refresh();
   updateWelcomeProfile();
+  updateCoachNameUI();
 }
 $('profileForm').addEventListener('submit',saveProfile);
 $('wDate').value=$('mDate').value=$('fDate').value=$('stepsDate').value=$('slDate').value=$('healthDate').value=today();
@@ -694,6 +695,19 @@ let weightEntries=db.measures.filter(m=>m.Poids).map(m=>({date:m.date,weight:par
 let goals=[['Séances',w.length,Number(db.profile.workoutGoal||db.profile.days||3),'séances'],['Pas moyens',avs||0,Number(db.profile.stepsGoal||8000),'pas / jour'],['Protéines moyennes',avp||0,Number(db.profile.proteinGoal||100),'g / jour']];$('weeklyGoalList').innerHTML=goals.map(([n,v,g,u])=>`<div class="entry"><div class="row between"><b>${n}</b><span class="small">${Math.round(v).toLocaleString('fr-FR')} / ${g.toLocaleString('fr-FR')} ${u}</span></div><div class="progress"><span style="width:${Math.min(100,v/Math.max(1,g)*100)}%"></span></div></div>`).join('');
 $('weeklySummary').innerHTML=`<p>${w.length} séance(s) enregistrée(s) sur les 7 derniers jours.</p><p>Temps total d’entraînement : <b>${totalMinutes} min</b>.</p><p>Calories déclarées : <b>${totalCalories.toLocaleString('fr-FR')} kcal</b> (estimation).</p><p>${s.length} jour(s) avec un relevé de pas${avs!==null?', moyenne de '+Math.round(avs).toLocaleString('fr-FR')+' pas':''}.</p><p>${f.length} jour(s) avec un relevé nutritionnel${avp!==null?', moyenne de '+Math.round(avp)+' g de protéines par jour renseigné':''}.</p><p>${sl.length} nuit(s) suivie(s)${avsl!==null?', moyenne de '+avsl.toFixed(1)+' h de sommeil':''}.</p><p class="small">Les moyennes sont calculées uniquement sur les jours où tu as saisi des données.</p>`}
 function updateWelcomeProfile(){const card=$('welcomeProfile');if(card)card.style.display=(db.profile.name&&String(db.profile.name).trim())?'none':'block'}
+function updateCoachNameUI(){
+ const name=String(db.profile.coachName||'').trim()||'Paul';
+ const header=$('headerCoachGreeting');
+ if(header)header.textContent='Bonjour, je m’appelle '+name+' — ton coach personnel SPORTEX';
+ const welcome=$('coachWelcome');
+ if(welcome){const heading=welcome.querySelector('h2');if(heading)heading.textContent='Bonjour ! Je m’appelle '+name+'.';}
+ const title=$('coachTitle');
+ if(title)title.textContent='Coach '+name+' t’accompagne';
+ const subtitle=$('coachSubTitle');
+ if(subtitle&&!coachSession)subtitle.textContent='On fait le mouvement ensemble, étape par étape.';
+ const safety=$('coachSafety');
+ if(safety)safety.textContent='Conseil de '+name+' : '+(coachSession?coachAdvice(coachSession.items[coachSession.index][0]).tip:'avance à ton rythme et garde une bonne technique.');
+}
 function refresh(){renderRewards();renderPlanning();updateWelcomeProfile();updateMedicalNotices();renderPresetRoutines();renderExercisePlan();renderHealthHistory();renderCustomRoutines();renderWorkouts();renderMeasures();renderPhotos();renderFood();renderMealAdvice();renderSteps();renderSleep();renderWeekly();renderGlobalTracking();let w=db.workouts.filter(x=>inWeek(x.date));$('homeSessions').textContent=w.length;let latest=db.measures[0];$('homeWeight').textContent=latest&&latest.Poids?latest.Poids:(db.profile.weight?db.profile.weight+' kg':'—');let st=db.steps.find(x=>x.date===today());$('homeSteps').textContent=st?st.value.toLocaleString('fr-FR'):'—';let sl=db.sleep[0];$('homeSleep').textContent=sl?sl.hours+' h':'—';let goal=Number(db.profile.workoutGoal||db.profile.days||3);$('goalWeekLabel').textContent=w.length+' / '+goal+' séances';$('homeGoals').innerHTML=`<div class="row between"><b>Séances</b><span>${w.length} / ${goal}</span></div><div class="progress"><span style="width:${Math.min(100,w.length/Math.max(1,goal)*100)}%"></span></div><div class="small">Objectif de pas quotidien : ${Number(db.profile.stepsGoal||8000).toLocaleString('fr-FR')} · Protéines : ${Number(db.profile.proteinGoal||100)} g / jour</div>`}
 load();recordLogin();profileFormFill();renderCustomDraft();refresh();renderPresetRoutines();renderExercisePlan();
 
