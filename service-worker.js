@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v22-session-equipment-filter';
+const CACHE_NAME = 'sportex-pwa-v23-equipment-filter-fix';
 const APP_SHELL = [
   './',
   './index.html',
