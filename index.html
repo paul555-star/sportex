@@ -711,7 +711,7 @@ function updateCoachNameUI(){
  if(safety)safety.textContent='Conseil de '+name+' : '+(coachSession?coachAdvice(coachSession.items[coachSession.index][0]).tip:'avance à ton rythme et garde une bonne technique.');
 }
 function refresh(){renderRewards();renderPlanning();updateWelcomeProfile();updateMedicalNotices();renderPresetRoutines();renderExercisePlan();renderHealthHistory();renderCustomRoutines();renderWorkouts();renderMeasures();renderPhotos();renderFood();renderMealAdvice();renderSteps();renderSleep();renderWeekly();renderGlobalTracking();let w=db.workouts.filter(x=>inWeek(x.date));$('homeSessions').textContent=w.length;let latest=db.measures[0];$('homeWeight').textContent=latest&&latest.Poids?latest.Poids:(db.profile.weight?db.profile.weight+' kg':'—');let st=db.steps.find(x=>x.date===today());$('homeSteps').textContent=st?st.value.toLocaleString('fr-FR'):'—';let sl=db.sleep[0];$('homeSleep').textContent=sl?sl.hours+' h':'—';let goal=Number(db.profile.workoutGoal||db.profile.days||3);$('goalWeekLabel').textContent=w.length+' / '+goal+' séances';$('homeGoals').innerHTML=`<div class="row between"><b>Séances</b><span>${w.length} / ${goal}</span></div><div class="progress"><span style="width:${Math.min(100,w.length/Math.max(1,goal)*100)}%"></span></div><div class="small">Objectif de pas quotidien : ${Number(db.profile.stepsGoal||8000).toLocaleString('fr-FR')} · Protéines : ${Number(db.profile.proteinGoal||100)} g / jour</div>`}
-load();recordLogin();profileFormFill();renderCustomDraft();refresh();renderPresetRoutines();renderExercisePlan();
+
 
 let coachSession=null;
 function coachAdvice(name){const n=name.toLowerCase();
@@ -735,6 +735,9 @@ function coachAdvance(){const s=coachSession;if(s.index<s.items.length-1){s.inde
 window.coachCompleteSet=()=>{if(!coachSession)return;const s=coachSession;if(s.set+1<s.sets){s.set++;coachRender();const rest=s.rest;if(rest>0&&confirm(`Belle série ! Prends ${rest} secondes de repos avant la suivante. Lancer le repos ?`)){let left=rest;$('coachAction').disabled=true;$('coachAction').textContent=`Repos ${left}s`;const tick=setInterval(()=>{left--;$('coachAction').textContent=left>0?`Repos ${left}s`:'Reprendre';if(left<=0){clearInterval(tick);$('coachAction').disabled=false;$('coachAction').textContent='✓ Série terminée';}},1000);}}else coachAdvance();};
 function finishCoachSession(){const s=coachSession,now=new Date().toISOString().slice(0,10),minutes=Math.max(1,Math.round((Date.now()-s.started)/60000));const workoutId=Date.now();db.workouts.unshift({id:workoutId,date:now,name:s.planTitle+' · '+LEVEL_CONFIG[s.level].label,duration:String(minutes),notes:'Séance guidée avec le coach Paul.',exercises:s.items.map(x=>({name:x[0],sets:String(s.sets),reps:s.reps,load:'0',rest:String(s.rest)}))});rewardCompletedWorkout(workoutId);save();coachSession=null;closeCoach();alert('Bravo ! Séance terminée : +20 points et tes récompenses ont été mises à jour.');go('rewards');}
 
+
+// Initialiser l’interface après la déclaration complète du Coach Paul.
+load();recordLogin();profileFormFill();renderCustomDraft();refresh();renderPresetRoutines();renderExercisePlan();
 
 // SPORTEX — installation de l’application et fonctionnement hors ligne
 let sportexInstallPrompt = null;
