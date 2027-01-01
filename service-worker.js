@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportex-pwa-v25-visible-menu-fix';
+const CACHE_NAME = 'sportex-pwa-v26-visible-menu-fix';
 const APP_SHELL = [
   './',
   './index.html',
