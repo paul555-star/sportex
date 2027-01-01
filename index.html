@@ -253,6 +253,25 @@ body.sportex-menu-open #mainNav button:hover{
   .progress { background: #496987 !important; }
   .progress span { background: linear-gradient(90deg,#b8e65a,#62d7b2) !important; }
 }
+
+/* Coach 3D : donner la priorité visuelle au personnage */
+#threeD> .eyebrow,
+#threeD> h1,
+#threeD> p.muted,
+#threeD> .notice,
+#threeD> p.small{display:none!important}
+#threeD>.card{padding:4px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#threeD #sportexThreeDFrame{
+  height:calc(100vh - 112px)!important;
+  min-height:680px!important;
+  max-height:none!important;
+  border-radius:14px!important;
+  background:#fff!important;
+}
+@media(max-width:700px){
+  #threeD #sportexThreeDFrame{height:calc(100dvh - 145px)!important;min-height:560px!important}
+}
+
 </style>
 <meta name="theme-color" content="#0b1020"/>
 <meta name="description" content="SPORTEX — ton espace sportif personnel pour planifier, suivre et célébrer tes progrès."/>
