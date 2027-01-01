@@ -131,10 +131,10 @@ td,th{overflow-wrap:anywhere}
 /* Menu SPORTEX fixe en bas, avec identité visuelle de l'application */
 #sportexMenuToggle{
   display:inline-flex!important;align-items:center;justify-content:center;visibility:visible!important;
-  position:fixed!important;z-index:2147483647!important;left:50%!important;right:auto!important;top:auto!important;
-  bottom:16px!important;transform:translateX(-50%)!important;
-  min-height:54px;min-width:150px;padding:12px 25px;border:1px solid #b8ff4d;border-radius:999px;
-  background:linear-gradient(135deg,#b8ff4d,#79d629);color:#101827;font-size:16px;font-weight:900;
+  position:fixed!important;z-index:2147483647!important;left:auto!important;right:12px!important;top:12px!important;bottom:auto!important;
+  transform:none!important;
+  min-height:50px;min-width:140px;padding:10px 20px;border:1px solid #b8ff4d;border-radius:999px;
+  background:linear-gradient(135deg,#b8ff4d,#79d629);color:#101827;font-size:15px;font-weight:900;
   box-shadow:0 8px 28px rgba(0,0,0,.38),0 0 18px rgba(184,255,77,.22);cursor:pointer
 }
 #sportexMenuToggle:hover{filter:brightness(1.08)}
@@ -142,8 +142,8 @@ td,th{overflow-wrap:anywhere}
 .shell{grid-template-columns:minmax(0,1fr)}
 #mainNav{display:none}
 body.sportex-menu-open #mainNav{
-  display:grid;position:fixed;z-index:1000;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);
-  transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(65vh,520px);overflow-y:auto;
+  display:grid!important;visibility:visible!important;position:fixed;z-index:2147483000;left:50%;top:72px;bottom:auto;
+  transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 92px);overflow-y:auto;
   grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;border:1px solid rgba(184,255,77,.5);
   border-radius:18px;background:#080d18!important;opacity:1!important;backdrop-filter:none!important;
   box-shadow:0 12px 36px rgba(0,0,0,.65)
@@ -158,7 +158,7 @@ body.sportex-menu-open #mainNav{
 }
 @media(max-width:600px){
   header{align-items:center;gap:8px}
-  #sportexMenuToggle{min-height:50px;min-width:140px;padding:10px 22px;font-size:15px}
+  #sportexMenuToggle{min-height:48px;min-width:132px;padding:9px 16px;font-size:14px;right:8px!important;top:8px!important}
   .headerGreeting{font-size:11px;max-width:none}
   header>.row{width:100%}
   body.sportex-menu-open #mainNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:11px}
